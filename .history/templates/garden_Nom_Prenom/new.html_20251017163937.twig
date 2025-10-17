@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New GardenNomPrenom{% endblock %}
+
+{% block body %}
+    <h1 >Création d'un nouveau Garden GardenFadyDrissi </h1>
+
+    {{ include('garden_nom_prenom/_form.html.twig') }}
+
+    <a href="{{ path('app_garden_nom_prenom_index') }}">back to list</a>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit GardenNomPrenom{% endblock %}
+
+{% block body %}
+    <h1>Edit GardenNomPrenom</h1>
+
+    {{ include('garden_nom_prenom/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_garden_nom_prenom_index') }}">back to list</a>
+
+    {{ include('garden_nom_prenom/_delete_form.html.twig') }}
+{% endblock %}

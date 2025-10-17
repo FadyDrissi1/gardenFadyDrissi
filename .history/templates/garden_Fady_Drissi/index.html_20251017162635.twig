@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}GardenNomPrenom index{% endblock %}
+
+{% block body %}
+    <h1>GardenNomPrenom index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for garden_nom_prenom in garden_nom_prenoms %}
+            <tr>
+                <td>{{ garden_nom_prenom.id }}</td>
+                <td>{{ garden_nom_prenom.name }}</td>
+                <td>{{ garden_nom_prenom.location }}</td>
+                <td>{{ garden_nom_prenom.status ? 'Yes' : 'No' }}</td>
+                <td>{{ garden_nom_prenom.date ? garden_nom_prenom.date|date('Y-m-d') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_garden_nom_prenom_show', {'id': garden_nom_prenom.id}) }}">show</a>
+                    <a href="{{ path('app_garden_nom_prenom_edit', {'id': garden_nom_prenom.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_garden_nom_prenom_new') }}">Create new</a>
+{% endblock %}
